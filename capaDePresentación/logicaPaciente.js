@@ -1,0 +1,30 @@
+const formPaciente = document.getElementById("formPaciente");
+const pacienteSelect = document.getElementById("pacienteSelect");
+const btnAgregarPaciente = document.getElementById("btnAgregarPaciente");
+
+// habilita/deshabilita el botón según la validez del formulario
+formPaciente.addEventListener("input", () => {
+  btnAgregarPaciente.disabled = !formPaciente.checkValidity();
+});
+
+formPaciente.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nombres = document.getElementById("nombresPaciente").value; 
+  const apellidos = document.getElementById("apellidosPaciente").value;
+  const genero = document.querySelector('input[name="genero"]:checked')?.value;
+
+  const paciente = gestionarPacientes.registrarPaciente(nombres, apellidos, genero);
+  console.log("Paciente registrado:", paciente);
+  // actualizar select
+  const option = document.createElement("option");
+  option.value = paciente.id;
+  option.textContent = `${paciente.nombres} ${paciente.apellidos} (${paciente.genero})`;
+  pacienteSelect.appendChild(option);
+
+  formPaciente.reset();
+  btnAgregarPaciente.disabled = true;
+
+  mostrarNotificacion(`Paciente ${paciente.nombres} ${paciente.apellidos} (${paciente.genero}) registrado con éxito`);
+});
+
+
